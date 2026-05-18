@@ -1,0 +1,701 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { background: transparent; }
+
+.book {
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: var(--color-text-primary);
+  max-width: 700px;
+  padding: 0 0 2rem;
+}
+
+.book-header {
+  border-bottom: 3px double var(--color-border-primary);
+  padding: 2rem 0 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.book-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.book-subtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.toc {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  border: 0.5px solid var(--color-border-tertiary);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.toc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.toc-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 2rem;
+}
+
+.toc-list li {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  display: flex;
+  gap: 6px;
+}
+
+.toc-list li span.num {
+  color: var(--color-text-tertiary);
+  font-size: 12px;
+  min-width: 16px;
+}
+
+.chapter {
+  margin-bottom: 2.5rem;
+  border-left: 3px solid;
+  padding-left: 1.25rem;
+}
+
+.chapter-1 { border-color: #1D9E75; }
+.chapter-2 { border-color: #378ADD; }
+.chapter-3 { border-color: #D85A30; }
+.chapter-4 { border-color: #D4537E; }
+.chapter-5 { border-color: #7F77DD; }
+.chapter-6 { border-color: #BA7517; }
+.chapter-7 { border-color: #E24B4A; }
+.chapter-8 { border-color: #639922; }
+
+.chapter-number {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 4px;
+}
+
+.chapter-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+.intro-box {
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 0.85rem 1rem;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.section {
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+  color: var(--color-text-primary);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.section-title i {
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.section p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.fact-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.fact-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.1;
+}
+
+.fact-label {
+  font-size: 11px;
+  color: var(--color-text-tertiary);
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 0.5px solid var(--color-border-secondary);
+  color: var(--color-text-secondary);
+  background: var(--color-background-secondary);
+}
+
+.tag.green { background: #EAF3DE; color: #3B6D11; border-color: #97C459; }
+.tag.blue { background: #E6F1FB; color: #185FA5; border-color: #85B7EB; }
+.tag.orange { background: #FAEEDA; color: #854F0B; border-color: #EF9F27; }
+.tag.pink { background: #FBEAF0; color: #993556; border-color: #ED93B1; }
+.tag.teal { background: #E1F5EE; color: #0F6E56; border-color: #5DCAA5; }
+.tag.red { background: #FCEBEB; color: #A32D2D; border-color: #F09595; }
+.tag.purple { background: #EEEDFE; color: #534AB7; border-color: #AFA9EC; }
+
+.key-point {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin: 6px 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.key-point i { 
+  font-size: 15px; 
+  margin-top: 2px; 
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+}
+
+.highlight-bar {
+  border-left: 2px solid var(--color-border-secondary);
+  padding: 8px 12px;
+  margin: 10px 0;
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.divider {
+  border: none;
+  border-top: 0.5px solid var(--color-border-tertiary);
+  margin: 1.25rem 0;
+}
+
+.policy-step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 8px 0;
+}
+
+.step-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.step-text {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.step-text strong {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.mini-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--color-border-tertiary);
+  border-radius: var(--border-radius-md);
+  padding: 10px 12px;
+}
+
+.mini-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.mini-card p {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.footer-note {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  font-style: italic;
+  padding-top: 1rem;
+  border-top: 0.5px solid var(--color-border-tertiary);
+}
+</style>
+
+<div class="book">
+
+<div class="book-header">
+  <div class="book-title">Demographic Profile of India</div>
+  <div class="book-subtitle">Comprehensive Study Notes — Population, Society & Policy</div>
+</div>
+
+<div class="toc">
+  <div class="toc-title">Contents</div>
+  <ul class="toc-list">
+    <li><span class="num">1.</span> Characteristics of Indian Population</li>
+    <li><span class="num">2.</span> Population Growth</li>
+    <li><span class="num">3.</span> Age Structure</li>
+    <li><span class="num">4.</span> Sex Composition</li>
+    <li><span class="num">5.</span> Religion</li>
+    <li><span class="num">6.</span> Language</li>
+    <li><span class="num">7.</span> Occupations</li>
+    <li><span class="num">8.</span> National Population Policy</li>
+  </ul>
+</div>
+
+<!-- CHAPTER 1 -->
+<div class="chapter chapter-1">
+  <div class="chapter-number">Chapter 1</div>
+  <div class="chapter-title">Characteristics of the Indian Population</div>
+  <div class="intro-box">India is the world's most populous nation as of 2023, overtaking China. It holds around 17.5% of the world's population despite having only 2.4% of the world's land area — making it one of the most densely populated countries on Earth.</div>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <div class="fact-num">1.44B+</div>
+      <div class="fact-label">Total population (2023 est.)</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">~464</div>
+      <div class="fact-label">Persons per sq km (density)</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">65.7%</div>
+      <div class="fact-label">Rural population</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">34.3%</div>
+      <div class="fact-label">Urban population</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-list-check" aria-hidden="true"></i> Key demographic features</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> India has an extremely young population — median age is around 28–29 years.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Huge linguistic, religious, cultural and ethnic diversity — often described as "unity in diversity."</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Population is unevenly distributed — UP, Maharashtra, Bihar, West Bengal are most populous states.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> High dependency ratio — large working-age population but also many dependents (children + elderly).</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Literacy rate has improved significantly — around 77.7% overall (male ~84.7%, female ~70.3%).</div>
+  </div>
+</div>
+
+<!-- CHAPTER 2 -->
+<div class="chapter chapter-2">
+  <div class="chapter-number">Chapter 2</div>
+  <div class="chapter-title">Population Growth</div>
+  <div class="intro-box">India's population has grown at a dramatic pace since independence in 1947. Census data every 10 years helps track growth trends, birth rates, death rates and natural increase.</div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-chart-line" aria-hidden="true"></i> Phases of population growth</div>
+
+    <div class="policy-step">
+      <div class="step-badge" style="background:#E1F5EE; color:#0F6E56;">1</div>
+      <div class="step-text"><strong>Stagnant phase (1891–1921)</strong> — Very slow growth. High birth rates but also very high death rates due to famines, epidemics and poor healthcare. 1921 is called the "Year of the Great Divide."</div>
+    </div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#E6F1FB; color:#185FA5;">2</div>
+      <div class="step-text"><strong>Steady growth (1921–1951)</strong> — Death rates began to fall with improved medicine and sanitation, while birth rates stayed high → gradual population increase.</div>
+    </div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#FAEEDA; color:#854F0B;">3</div>
+      <div class="step-text"><strong>Rapid/Explosive growth (1951–1981)</strong> — Population "explosion." Death rates fell sharply but birth rates remained high. India's population nearly doubled in this period.</div>
+    </div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#FBEAF0; color:#993556;">4</div>
+      <div class="step-text"><strong>High growth with declining rate (1981–2011)</strong> — Birth rates started declining due to family planning programs, female education, urbanization. Growth rate slowed.</div>
+    </div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#EAF3DE; color:#3B6D11;">5</div>
+      <div class="step-text"><strong>Slow growth (2011–present)</strong> — Growth rate continues to fall. TFR has reached near-replacement level (~2.0). India's demographic transition is well underway.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-info-circle" aria-hidden="true"></i> Key growth indicators</div>
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Birth Rate (CBR)</div>
+        <p>Currently ~18–19 per 1000 people. Has fallen significantly from 40+ at independence.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Death Rate (CDR)</div>
+        <p>Currently ~6–7 per 1000 people. Massive fall due to modern medicine and sanitation.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Natural Growth Rate</div>
+        <p>~1.2% per year (CBR minus CDR). Declining trend but still adding ~15–16 million/year.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Total Fertility Rate</div>
+        <p>~2.0 — near replacement level. Ranges from 1.6 (Kerala) to 3.0+ (Bihar).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="highlight-bar">Demographic Transition Theory explains India's journey from high birth + high death → low birth + low death rates over time, similar to patterns seen in developed nations.</div>
+</div>
+
+<!-- CHAPTER 3 -->
+<div class="chapter chapter-3">
+  <div class="chapter-number">Chapter 3</div>
+  <div class="chapter-title">Age Structure & Composition</div>
+  <div class="intro-box">Age structure tells us the distribution of the population across different age groups. India has a predominantly young population — a valuable but challenging demographic reality.</div>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <div class="fact-num">~27%</div>
+      <div class="fact-label">Below 15 years (children)</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">~67%</div>
+      <div class="fact-label">15–64 years (working age)</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">~7%</div>
+      <div class="fact-label">65+ years (elderly)</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">28–29</div>
+      <div class="fact-label">Median age (years)</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-trending-up" aria-hidden="true"></i> Age pyramid & what it means</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> India has a broad-based age pyramid — wide at the bottom (many young people), tapering at top (fewer elderly).</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> This indicates a young, growing population with declining fertility over time.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> As the large youth cohort enters working age → "Demographic Dividend" — potential economic boom if properly educated and employed.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Life expectancy at birth has risen to about 70 years (from ~32 years at independence).</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-school" aria-hidden="true"></i> Dependency ratio</div>
+    <p class="section" style="font-size:14px; color:var(--color-text-secondary); line-height:1.7;">The dependency ratio measures the burden the working-age population bears for non-working dependents. India's ratio is gradually improving as the working-age population grows. A lower dependency ratio is economically favorable — it's a key part of the "demographic dividend" opportunity.</p>
+  </div>
+</div>
+
+<!-- CHAPTER 4 -->
+<div class="chapter chapter-4">
+  <div class="chapter-number">Chapter 4</div>
+  <div class="chapter-title">Sex Composition (Gender Ratio)</div>
+  <div class="intro-box">Sex ratio is defined as the number of females per 1,000 males. It is a critical indicator of gender equality, social status of women, and son-preference bias in society.</div>
+
+  <div class="fact-grid">
+    <div class="fact-card">
+      <div class="fact-num">943</div>
+      <div class="fact-label">Females per 1000 males (Census 2011)</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">933</div>
+      <div class="fact-label">Lowest ratio recorded (1971)</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">919</div>
+      <div class="fact-label">Child sex ratio 0–6 yrs (2011)</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-num">1084</div>
+      <div class="fact-label">Kerala (highest sex ratio)</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Causes of low sex ratio</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Son preference driven by patriarchal social norms and economic considerations (dowry system).</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Female infanticide — killing of infant girls — still prevalent in some regions.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Sex-selective abortions after ultrasound/prenatal testing.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Neglect of female health and nutrition, especially in rural areas.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Maternal mortality from lack of proper healthcare during pregnancy/childbirth.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-shield-check" aria-hidden="true"></i> Government measures</div>
+    <div class="tag-row">
+      <span class="tag teal">Beti Bachao Beti Padhao</span>
+      <span class="tag blue">PC-PNDT Act (ban sex determination)</span>
+      <span class="tag green">Sukanya Samriddhi Yojana</span>
+      <span class="tag orange">Kasturba Gandhi Balika Vidyalaya</span>
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 5 -->
+<div class="chapter chapter-5">
+  <div class="chapter-number">Chapter 5</div>
+  <div class="chapter-title">Religious Composition</div>
+  <div class="intro-box">India is a secular nation that is home to all major world religions. Religion influences cultural practices, fertility rates, migration patterns and political behavior across the country.</div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-chart-pie" aria-hidden="true"></i> Religious breakdown (Census 2011)</div>
+    <div class="fact-grid">
+      <div class="fact-card">
+        <div class="fact-num">79.8%</div>
+        <div class="fact-label">Hindu</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">14.2%</div>
+        <div class="fact-label">Muslim</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">2.3%</div>
+        <div class="fact-label">Christian</div>
+      </div>
+      <div class="fact-card">
+        <div class="fact-num">1.7%</div>
+        <div class="fact-label">Sikh</div>
+      </div>
+    </div>
+    <div class="tag-row" style="margin-top:8px;">
+      <span class="tag purple">Buddhist ~0.7%</span>
+      <span class="tag orange">Jain ~0.37%</span>
+      <span class="tag blue">Zoroastrian (Parsi) ~0.006%</span>
+      <span class="tag">Others / Not stated ~0.9%</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-book" aria-hidden="true"></i> Key points to remember</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> India has the world's largest Hindu population and the third-largest Muslim population.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Constitution grants freedom of religion to all citizens — Article 25 to 28.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Different religions have varying fertility rates — gap has been narrowing in recent decades.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Religious distribution varies widely by state — Northeast India has majority Christian areas; Punjab is predominantly Sikh.</div>
+  </div>
+</div>
+
+<!-- CHAPTER 6 -->
+<div class="chapter chapter-6">
+  <div class="chapter-number">Chapter 6</div>
+  <div class="chapter-title">Linguistic Composition</div>
+  <div class="intro-box">India is one of the world's most linguistically diverse countries. The 8th Schedule of the Constitution lists 22 officially recognized languages, but hundreds of dialects and mother tongues exist across the subcontinent.</div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-language" aria-hidden="true"></i> Officially recognized language families</div>
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Indo-Aryan (~73%)</div>
+        <p>Hindi, Bengali, Marathi, Gujarati, Punjabi, Urdu, Odia, Assamese, Sanskrit etc.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Dravidian (~25%)</div>
+        <p>Tamil, Telugu, Kannada, Malayalam — mainly spoken in South India.</p>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:0;">
+      <div class="mini-card">
+        <div class="mini-card-title">Austro-Asiatic</div>
+        <p>Santali, Munda — spoken mainly by tribal communities in Central-East India.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Tibeto-Burman</div>
+        <p>Manipuri, Bodo, Nepali, Mizo — predominantly in Northeast India.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-info-circle" aria-hidden="true"></i> Constitutional provisions</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Hindi in Devanagari script is the official language of the Union (Article 343); English continues as associate official language.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> States have the right to adopt any regional language as official language for state purposes.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Three-language formula in education: regional language + Hindi + English.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Census 2011 recorded 121 languages spoken by 10,000+ people and over 19,500 mother tongues.</div>
+  </div>
+
+  <div class="highlight-bar">Hindi is the most widely spoken language (~53% can speak it), but it is the mother tongue of only about 44% of the population. This distinction between "speak" and "mother tongue" is important in exams.</div>
+</div>
+
+<!-- CHAPTER 7 -->
+<div class="chapter chapter-7">
+  <div class="chapter-number">Chapter 7</div>
+  <div class="chapter-title">Occupational Structure</div>
+  <div class="intro-box">Occupational structure refers to how the workforce is distributed across primary, secondary and tertiary sectors. It reflects the economic development and industrial progress of the nation.</div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-chart-bar" aria-hidden="true"></i> Three sector classification</div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#E1F5EE; color:#0F6E56;">P</div>
+      <div class="step-text"><strong>Primary sector</strong> — Agriculture, fishing, forestry, mining. Still employs the largest share (~44–46% of workforce) but contributes only ~18% to GDP. This mismatch = low productivity.</div>
+    </div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#E6F1FB; color:#185FA5;">S</div>
+      <div class="step-text"><strong>Secondary sector</strong> — Manufacturing, construction, industry. Employs ~25% of workforce. India's manufacturing base is growing (Make in India initiative).</div>
+    </div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#FAEEDA; color:#854F0B;">T</div>
+      <div class="step-text"><strong>Tertiary sector</strong> — Services: IT, banking, retail, education, healthcare, transport. Fastest growing; contributes ~55% of GDP but employs ~31% of workforce. India is a global leader in IT services.</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-users" aria-hidden="true"></i> Types of workers (Census classification)</div>
+    <div class="tag-row">
+      <span class="tag green">Main workers (work 183+ days/year)</span>
+      <span class="tag blue">Marginal workers (less than 183 days)</span>
+      <span class="tag orange">Non-workers (not in workforce)</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-alert-circle" aria-hidden="true"></i> Major challenges</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Disguised unemployment — in agriculture, more people are employed than actually needed; removing them wouldn't reduce output.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Seasonal unemployment — agricultural workers unemployed during off-seasons.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Low female labour force participation rate (~25%) despite improvements.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Large informal/unorganised sector with poor pay, no social security, and job insecurity.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Skill mismatch — graduates lack market-relevant skills (need for vocational training).</div>
+  </div>
+</div>
+
+<!-- CHAPTER 8 -->
+<div class="chapter chapter-8">
+  <div class="chapter-number">Chapter 8</div>
+  <div class="chapter-title">National Population Policy (NPP)</div>
+  <div class="intro-box">India was the first country in the world to launch an official National Family Planning Programme in 1952. The National Population Policy 2000 is the most comprehensive and modern statement of India's population goals and strategy.</div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-target" aria-hidden="true"></i> Three-tier objectives of NPP 2000</div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#EAF3DE; color:#3B6D11;">1</div>
+      <div class="step-text"><strong>Immediate objective</strong> — Meet unmet needs for family planning, healthcare infrastructure, and health personnel trained for contraception and reproductive health services.</div>
+    </div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#E6F1FB; color:#185FA5;">2</div>
+      <div class="step-text"><strong>Medium-term objective (by 2010)</strong> — Bring Total Fertility Rate (TFR) to replacement level of 2.1. Reduce Infant Mortality Rate (IMR) to below 30, Maternal Mortality Rate (MMR) to below 100 per lakh live births, and achieve universal immunization.</div>
+    </div>
+    <div class="policy-step">
+      <div class="step-badge" style="background:#FAEEDA; color:#854F0B;">3</div>
+      <div class="step-text"><strong>Long-term objective</strong> — Achieve a stable population by 2045 that is consistent with sustainable economic growth, social development and environmental protection.</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-list" aria-hidden="true"></i> Key strategies of NPP 2000</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Raise the age of marriage for girls to 18 years and boys to 21 years.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Free and compulsory schooling up to age 14.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Reduce dropout rates among children from scheduled castes, tribes and minorities.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Make family welfare a people-centred programme with emphasis on voluntary participation.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Contain the spread of AIDS and prevent new HIV infections through expanded awareness and testing.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Integrate Indian systems of medicine (Ayurveda, Unani, Siddha) with modern reproductive health services.</div>
+    <div class="key-point"><i class="ti ti-point-filled" aria-hidden="true"></i> Provide 100% registration of births, deaths, marriages and pregnancies.</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-calendar" aria-hidden="true"></i> Timeline of major policy milestones</div>
+    <div class="tag-row">
+      <span class="tag green">1952 — First family planning programme</span>
+      <span class="tag blue">1976 — Emergency-era sterilisation push</span>
+      <span class="tag orange">1977 — Policy renamed Family Welfare</span>
+      <span class="tag teal">2000 — NPP 2000 launched</span>
+      <span class="tag purple">2013 — RCH programme integrated</span>
+      <span class="tag red">2019 — Mission Parivar Vikas</span>
+    </div>
+  </div>
+
+  <div class="highlight-bar">The Emergency period (1975–77) saw forced sterilisations, causing a massive public backlash that reshaped India's population policy to strictly voluntary methods. This is an important historical lesson on ethics in population policy.</div>
+
+  <div class="section">
+    <div class="section-title"><i class="ti ti-building-hospital" aria-hidden="true"></i> Related health programmes</div>
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">National Health Mission (NHM)</div>
+        <p>Umbrella programme covering maternal health, child health, immunization, and disease control.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Janani Suraksha Yojana</div>
+        <p>Cash incentive for institutional deliveries, especially for BPL mothers, to reduce maternal mortality.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">ASHA Workers</div>
+        <p>Accredited Social Health Activists — community-level health workers linking people to public health services.</p>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Poshan Abhiyan</div>
+        <p>National Nutrition Mission targeting malnutrition among children, pregnant women and lactating mothers.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note">Based on Census of India data, NPP 2000, and NFHS-5 (2019–21) — For academic and examination use</div>
+
+</div>
